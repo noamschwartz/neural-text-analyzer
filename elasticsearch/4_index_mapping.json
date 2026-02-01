@@ -1,0 +1,16 @@
+{
+  "_comment": "PUT /my-hebrew-index",
+  "_note": "Use whitespace analyzer for the analyzed field to preserve neural model output",
+  "mappings": {
+    "properties": {
+      "content": {
+        "type": "text",
+        "analyzer": "standard"
+      },
+      "content_analyzed": {
+        "type": "text",
+        "analyzer": "whitespace"
+      }
+    }
+  }
+}

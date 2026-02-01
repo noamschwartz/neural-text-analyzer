@@ -1,0 +1,14 @@
+{
+  "_comment": "PUT _ingest/pipeline/hebrew_analysis_pipeline",
+  "processors": [
+    {
+      "inference": {
+        "model_id": "hebrew-analyzer",
+        "input_output": {
+          "input_field": "content",
+          "output_field": "content_analyzed"
+        }
+      }
+    }
+  ]
+}

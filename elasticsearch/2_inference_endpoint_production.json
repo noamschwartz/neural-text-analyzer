@@ -1,0 +1,21 @@
+{
+  "_comment": "PUT _inference/completion/hebrew-analyzer",
+  "_note": "For production with API Gateway - use secret_parameters for API keys",
+  "service": "custom",
+  "service_settings": {
+    "url": "https://your-api-gateway.execute-api.region.amazonaws.com/prod/analyze/hebrew",
+    "headers": {
+      "x-api-key": "${api_key}",
+      "Content-Type": "application/json"
+    },
+    "secret_parameters": {
+      "api_key": "YOUR-API-KEY"
+    },
+    "request": "{\"input\": ${input}}",
+    "response": {
+      "json_parser": {
+        "completion_result": "$.choices[*].message.content"
+      }
+    }
+  }
+}

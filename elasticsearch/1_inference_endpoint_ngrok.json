@@ -1,0 +1,17 @@
+{
+  "_comment": "PUT _inference/completion/hebrew-analyzer",
+  "_note": "For testing with ngrok - replace URL with your ngrok HTTPS URL",
+  "service": "custom",
+  "service_settings": {
+    "url": "https://YOUR-NGROK-URL.ngrok.io/analyze/hebrew",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "request": "{\"input\": ${input}}",
+    "response": {
+      "json_parser": {
+        "completion_result": "$.choices[*].message.content"
+      }
+    }
+  }
+}
